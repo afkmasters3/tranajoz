@@ -20,3 +20,19 @@ Las tareas se guardan en `tareas.json` (cámbialo con `--archivo`).
 pip install pytest
 python -m pytest
 ```
+
+## IA interactiva (proyecto de juego)
+
+Una IA con la que se puede jugar y conversar, construida paso a paso.
+
+### Paso 1: Tres en raya contra la IA
+
+```bash
+python -m ia_juego
+```
+
+Elige el nivel:
+- `facil`: la IA juega al azar.
+- `dificil`: la IA usa **minimax**, prueba todas las partidas posibles y nunca pierde.
+
+El código está en `ia_juego/tres_en_raya.py`, comentado para aprender cómo funciona.
