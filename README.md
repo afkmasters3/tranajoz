@@ -25,14 +25,25 @@ python -m pytest
 
 Una IA con la que se puede jugar y conversar, construida paso a paso.
 
-### Paso 1: Tres en raya contra la IA
-
 ```bash
 python -m ia_juego
 ```
+
+Se abre un menú para elegir el juego.
+
+### Paso 1: Tres en raya contra la IA
 
 Elige el nivel:
 - `facil`: la IA juega al azar.
 - `dificil`: la IA usa **minimax**, prueba todas las partidas posibles y nunca pierde.
 
 El código está en `ia_juego/tres_en_raya.py`, comentado para aprender cómo funciona.
+
+### Paso 2: Adivinanzas que aprenden
+
+Piensa en un animal y la IA intenta adivinarlo con preguntas de sí o no.
+Si falla, le enseñas el animal y una pregunta nueva, y lo recuerda para la
+próxima vez (se guarda en `memoria_adivinanzas.json`).
+
+El código está en `ia_juego/adivinanzas.py`: la IA guarda lo que sabe en un
+**árbol de decisiones**.

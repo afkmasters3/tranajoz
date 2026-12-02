@@ -1,3 +1,3 @@
-from .tres_en_raya import main
+from .menu import main
 
 main()
