@@ -89,17 +89,32 @@ def aprender(hoja: dict, entrada=input) -> None:
     pregunta = preguntar_texto(
         f"Escribe una pregunta de sí o no que diferencie a {nuevo} de {viejo}: ", entrada
     )
+    pregunta = con_signos(pregunta)
+    respuesta_nuevo = preguntar_si_no(f"Para {nuevo}, {pregunta}", entrada)
+    ensenar(hoja, nuevo, pregunta, respuesta_nuevo)
+    print(f"¡Gracias! Ahora ya conozco a {nuevo}. 🧠")
+
+
+def con_signos(pregunta: str) -> str:
+    """Asegura que la pregunta tenga ¿ y ?."""
+    pregunta = pregunta.strip()
     if not pregunta.endswith("?"):
         pregunta += "?"
     if not pregunta.startswith("¿"):
         pregunta = "¿" + pregunta
-    respuesta_nuevo = preguntar_si_no(f"Para {nuevo}, {pregunta}", entrada)
+    return pregunta
 
+
+def ensenar(hoja: dict, nuevo: str, pregunta: str, respuesta_nuevo: bool) -> None:
+    """Cambia la hoja (un animal) por una pregunta que separa al animal viejo del nuevo.
+
+    La usan tanto la versión de terminal como la app con ventana.
+    """
+    viejo = hoja["respuesta"]
     hoja.clear()   # la hoja se convierte en pregunta (mismo diccionario)
-    hoja["pregunta"] = pregunta
+    hoja["pregunta"] = con_signos(pregunta)
     hoja["si"] = {"respuesta": nuevo if respuesta_nuevo else viejo}
     hoja["no"] = {"respuesta": viejo if respuesta_nuevo else nuevo}
-    print(f"¡Gracias! Ahora ya conozco a {nuevo}. 🧠")
 
 
 def jugar(arbol: dict, entrada=input) -> bool:

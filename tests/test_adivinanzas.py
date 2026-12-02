@@ -46,3 +46,11 @@ def test_guardar_y_cargar(tmp_path):
     arbol = {"respuesta": "un ñandú"}
     guardar(arbol, ruta)
     assert cargar(ruta) == arbol
+
+
+def test_ensenar_directo():
+    from ia_juego.adivinanzas import ensenar
+    hoja = {"respuesta": "un perro"}
+    ensenar(hoja, "un loro", "Habla", True)
+    assert hoja == {"pregunta": "¿Habla?", "si": {"respuesta": "un loro"},
+                    "no": {"respuesta": "un perro"}}
