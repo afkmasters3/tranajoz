@@ -1,9 +1,10 @@
 """Menú principal: elige con qué jugar."""
-from . import adivinanzas, tres_en_raya
+from . import adivinanzas, conversacion, tres_en_raya
 
 JUEGOS = {
     "1": ("Tres en raya", tres_en_raya.main),
     "2": ("Adivinanzas", adivinanzas.main),
+    "3": ("Conversar", conversacion.main),
 }
 
 

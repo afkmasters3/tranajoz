@@ -47,3 +47,11 @@ próxima vez (se guarda en `memoria_adivinanzas.json`).
 
 El código está en `ia_juego/adivinanzas.py`: la IA guarda lo que sabe en un
 **árbol de decisiones**.
+
+### Paso 3: Conversación con Nova
+
+La IA se llama **Nova** (cámbiale el nombre en `NOMBRE_IA`, dentro de
+`ia_juego/conversacion.py`). Funciona con reglas: busca palabras clave en lo
+que escribes. Recuerda tu nombre, cuenta chistes, hace cuentas, dice la hora y
+te lleva a los juegos si se lo pides. Si no entiende algo, puedes enseñarle qué
+responder y lo recuerda (se guarda en `memoria_conversacion.json`).
