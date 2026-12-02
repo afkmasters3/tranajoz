@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .pytest_cache/
 tareas.json
+memoria_adivinanzas.json
+memoria_conversacion.json
